@@ -59,6 +59,54 @@ body.presentation-mode #final .controls{position:static;opacity:1;margin:14px au
  body.presentation-mode .members{margin-top:6px;padding-top:6px}
  body.presentation-mode .name{font-size:clamp(.8rem,1.8vh,1.1rem);padding:5px 9px}
 }
+
+/* Final layout correction: true centered, no-scroll presentation */
+html,body{max-width:100%;overflow-x:hidden}
+body.presentation-mode{width:100%;min-width:0;overflow:hidden}
+body.presentation-mode main{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:100dvh;padding:0;margin:0;overflow:hidden}
+body.presentation-mode .screen.active{box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:100dvh;min-height:0;padding:clamp(12px,2.2vh,26px);margin:0;overflow:hidden}
+body.presentation-mode #welcome.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.5vh,18px);text-align:center}
+body.presentation-mode #welcome .ornament{font-size:clamp(1.6rem,4vh,3rem);margin:0}
+body.presentation-mode #welcome .step-label{margin:0}
+body.presentation-mode #welcome h2{width:min(92vw,1000px);font-size:clamp(2rem,5.4vh,4.6rem);line-height:1.08;margin:0 auto}
+body.presentation-mode #welcome p{width:min(90vw,760px);max-width:760px;font-size:clamp(.9rem,1.8vh,1.15rem);margin:0 auto}
+body.presentation-mode #welcome .action{margin-top:clamp(5px,1vh,12px)}
+body.presentation-mode #welcome .hint{margin:0}
+body.presentation-mode #stage.screen.active{display:flex;flex-direction:column;align-items:stretch;justify-content:center}
+body.presentation-mode #stage .stage{box-sizing:border-box;display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.5vh,18px);width:100%;max-width:100%;min-width:0;height:100%;min-height:0;padding:0;margin:0;overflow:hidden}
+body.presentation-mode #stage .progressline{flex:0 0 auto;width:min(760px,80vw);max-width:80vw;margin:0 auto}
+body.presentation-mode #stage #stepLabel{flex:0 0 auto;margin:0}
+body.presentation-mode #winnerArea{box-sizing:border-box;display:flex;flex:1 1 auto;align-items:center;justify-content:center;width:100%;max-width:100%;min-width:0;min-height:0;overflow:hidden}
+body.presentation-mode .winner-card{box-sizing:border-box;display:flex;width:min(94vw,1450px);max-width:1450px;min-width:0;max-height:calc(100dvh - 150px);height:auto;overflow:hidden;margin:0 auto;padding:clamp(12px,2.2vh,28px) clamp(16px,3vw,48px);flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.7vh,9px)}
+body.presentation-mode .medal{font-size:clamp(1.2rem,2.7vh,2.2rem);line-height:1}
+body.presentation-mode .rankbig{font-size:clamp(2.7rem,7.5vh,6rem);line-height:1;margin:clamp(2px,.5vh,7px) 0}
+body.presentation-mode .group-pill{font-size:clamp(.9rem,2vh,1.5rem);padding:clamp(6px,1vh,11px) clamp(14px,2vw,26px)}
+body.presentation-mode .winner-card h2{box-sizing:border-box;width:100%;max-width:1200px;font-size:clamp(1.35rem,3.7vh,3.1rem);line-height:1.1;margin:clamp(5px,1.1vh,14px) auto;overflow-wrap:anywhere}
+body.presentation-mode .caselabel{font-size:clamp(.58rem,1.1vh,.8rem);margin:clamp(2px,.5vh,7px) 0 0}
+body.presentation-mode .company{font-size:clamp(.95rem,2vh,1.55rem);line-height:1.2;overflow-wrap:anywhere}
+body.presentation-mode .members{width:min(100%,1000px);margin:clamp(5px,1vh,12px) auto 0;padding-top:clamp(5px,1vh,12px)}
+body.presentation-mode .members h3{font-size:clamp(.65rem,1.15vh,.9rem);margin:0 0 clamp(5px,.8vh,10px)}
+body.presentation-mode .names{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(5px,.8vw,12px);width:100%;min-width:0}
+body.presentation-mode .name{max-width:100%;font-size:clamp(.82rem,1.8vh,1.3rem);line-height:1.15;padding:clamp(6px,.9vh,11px) clamp(9px,1.2vw,16px);overflow-wrap:anywhere}
+body.presentation-mode .controls{position:fixed;right:12px;bottom:10px;z-index:30;display:flex;gap:8px;max-width:calc(100vw - 24px);opacity:.08}
+body.presentation-mode .controls:hover{opacity:1}
+body.presentation-mode #countOverlay{z-index:1000}
+body.presentation-mode #countOverlay .number{font-size:min(68vh,60vw,46rem)}
+body.presentation-mode #final.screen.active{display:block;overflow-y:auto;overflow-x:hidden;padding:clamp(10px,2vh,24px)}
+body.presentation-mode #final .leaderboard{box-sizing:border-box;width:min(1100px,94vw);max-width:94vw;margin:0 auto}
+body.presentation-mode #final .controls{position:static;display:flex;justify-content:center;opacity:1;margin:14px auto}
+@media(max-height:760px){
+ body.presentation-mode .winner-card{max-height:calc(100dvh - 115px);padding:9px 18px;gap:2px}
+ body.presentation-mode .rankbig{font-size:clamp(2.2rem,6.5vh,4.5rem)}
+ body.presentation-mode .winner-card h2{font-size:clamp(1.15rem,3.2vh,2.3rem);margin:4px auto}
+ body.presentation-mode .members{margin-top:4px;padding-top:5px}
+ body.presentation-mode .name{font-size:clamp(.75rem,1.55vh,1.05rem);padding:5px 8px}
+}
+@media(max-width:700px){
+ body.presentation-mode .winner-card{width:96vw;max-height:calc(100dvh - 100px)}
+ body.presentation-mode .winner-card h2{font-size:clamp(1.1rem,4vw,2rem)}
+ body.presentation-mode .names{gap:5px}
+}
 </style></head>
 <body><audio id="awardingAudio" src="https://raw.githubusercontent.com/webpageds/pengumumancsr/main/soundawarding.mp3" preload="auto" loop></audio>
 <audio id="countdownAudio" src="https://raw.githubusercontent.com/webpageds/pengumumancsr/main/hitungmundur.mp3" preload="auto"></audio>
