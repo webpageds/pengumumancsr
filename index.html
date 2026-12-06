@@ -107,6 +107,61 @@ body.presentation-mode #final .controls{position:static;display:flex;justify-con
  body.presentation-mode .winner-card h2{font-size:clamp(1.1rem,4vw,2rem)}
  body.presentation-mode .names{gap:5px}
 }
+
+/* CSR Awarding: grand full-height winner reveal */
+body.presentation-mode #stage.screen.active{padding:2vh 2.5vw;justify-content:center}
+body.presentation-mode #stage .stage{gap:clamp(10px,2vh,22px)}
+body.presentation-mode #stage .progressline{width:min(900px,78vw);height:5px}
+body.presentation-mode #stage #stepLabel{font-size:clamp(.85rem,1.5vh,1.15rem);letter-spacing:.28em}
+body.presentation-mode #winnerArea{flex:1 1 auto;min-height:0}
+body.presentation-mode .winner-card{
+ width:min(96vw,1580px);
+ height: min(78vh,820px);
+ min-height:min(70vh,680px);
+ max-height:84vh;
+ padding:clamp(24px,4vh,54px) clamp(24px,5vw,76px);
+ gap:clamp(9px,1.8vh,20px);
+ border-radius:30px;
+}
+body.presentation-mode .medal{font-size:clamp(2rem,4vh,3.5rem);line-height:1.1}
+body.presentation-mode .rankbig{
+ font-size:clamp(5rem,12vh,10rem);
+ line-height:.98;
+ margin:clamp(4px,1vh,12px) 0;
+ letter-spacing:.025em;
+}
+body.presentation-mode .group-pill{
+ font-size:clamp(1.6rem,3.5vh,2.8rem);
+ line-height:1.1;
+ padding:clamp(12px,2vh,22px) clamp(28px,4vw,58px);
+ border-width:1.5px;
+}
+body.presentation-mode .winner-card h2{
+ max-width:1380px;
+ font-size:clamp(2rem,5vh,4.3rem);
+ line-height:1.14;
+ margin:clamp(10px,2vh,22px) auto;
+}
+body.presentation-mode .caselabel{font-size:clamp(.8rem,1.5vh,1.1rem);letter-spacing:.2em;margin-top:clamp(7px,1.2vh,14px)}
+body.presentation-mode .company{font-size:clamp(1.5rem,3.2vh,2.6rem);line-height:1.2}
+body.presentation-mode .members{width:min(100%,1250px);margin:clamp(12px,2.2vh,25px) auto 0;padding-top:clamp(12px,2vh,22px)}
+body.presentation-mode .members h3{font-size:clamp(.9rem,1.7vh,1.25rem);letter-spacing:.22em;margin:0 0 clamp(10px,1.6vh,18px)}
+body.presentation-mode .names{gap:clamp(9px,1.4vw,20px)}
+body.presentation-mode .name{
+ font-size:clamp(1.35rem,2.8vh,2.2rem);
+ line-height:1.2;
+ padding:clamp(12px,1.8vh,20px) clamp(16px,2vw,28px);
+ border-radius:13px;
+}
+@media(max-height:760px){
+ body.presentation-mode .winner-card{height:76vh;min-height:68vh;padding:18px 28px;gap:7px}
+ body.presentation-mode .rankbig{font-size:clamp(4.2rem,10vh,7rem)}
+ body.presentation-mode .group-pill{font-size:clamp(1.3rem,3vh,2rem);padding:9px 22px}
+ body.presentation-mode .winner-card h2{font-size:clamp(1.65rem,4.2vh,3rem);margin:7px auto}
+ body.presentation-mode .company{font-size:clamp(1.2rem,2.7vh,1.9rem)}
+ body.presentation-mode .members{margin-top:8px;padding-top:8px}
+ body.presentation-mode .name{font-size:clamp(1.1rem,2.4vh,1.7rem);padding:9px 13px}
+}
 </style></head>
 <body><audio id="awardingAudio" src="https://raw.githubusercontent.com/webpageds/pengumumancsr/main/soundawarding.mp3" preload="auto" loop></audio>
 <audio id="countdownAudio" src="https://raw.githubusercontent.com/webpageds/pengumumancsr/main/hitungmundur.mp3" preload="auto"></audio>
