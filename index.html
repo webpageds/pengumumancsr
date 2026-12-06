@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>Pengumuman Pemenang Proyek CSR | Akuntansi UNPAM</title>
+<style>
+:root{--navy:#07152d;--navy2:#0c2345;--gold:#f2c66d;--cream:#fff8e9;--muted:#b9c6d8;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#24466e 0%,#0b1d38 38%,#050d1d 100%);color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(100px);opacity:.16;pointer-events:none}.glow.one{background:#e9b95c;top:20%;left:-250px}.glow.two{background:#3c8bd7;right:-250px;top:50%}
+header{position:relative;text-align:center;padding:54px 20px 30px;max-width:1000px;margin:auto;animation:fadeUp .9s both}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid rgba(242,198,109,.42);color:var(--gold);border-radius:99px;padding:8px 15px;font-size:.73rem;letter-spacing:.19em;text-transform:uppercase;background:rgba(242,198,109,.07)}
+h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.015em;font-size:clamp(2.5rem,7vw,5.2rem);line-height:.98;margin:24px 0 12px}.gold{color:var(--gold);font-style:italic}
+.subtitle{color:var(--muted);font-size:clamp(.9rem,2vw,1.05rem);line-height:1.7;max-width:650px;margin:0 auto}
+.rule{width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:27px auto}
+.selector{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 20px 26px;position:relative;z-index:2}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.055);color:#dce6f4;padding:14px 24px;border-radius:12px;font-weight:800;letter-spacing:.08em;cursor:pointer;transition:.25s}
+.tab:hover,.tab.active{border-color:var(--gold);color:var(--gold);background:rgba(242,198,109,.12);transform:translateY(-2px);box-shadow:0 9px 28px #0003}
+main{max-width:1000px;margin:0 auto;padding:0 20px 65px;position:relative;z-index:1}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--muted);font-size:.82rem;margin:10px 2px 16px}.intro strong{color:var(--gold);letter-spacing:.12em}
+.winner{position:relative;overflow:hidden;border:1px solid rgba(242,198,109,.22);background:linear-gradient(145deg,rgba(20,44,76,.94),rgba(7,20,40,.97));border-radius:22px;margin:16px 0;padding:clamp(22px,4vw,36px);box-shadow:0 18px 50px #0003;opacity:0;transform:translateY(35px) scale(.985);animation:reveal .85s cubic-bezier(.2,.8,.2,1) forwards}
+.winner:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-95px;top:-125px;border:1px solid rgba(242,198,109,.17);box-shadow:0 0 0 22px rgba(242,198,109,.025),0 0 0 48px rgba(242,198,109,.02)}
+.winner.rank-1{border-color:rgba(255,215,112,.62);background:linear-gradient(135deg,#263a57,#122746 55%,#101c32);box-shadow:0 0 45px rgba(242,198,109,.12),0 18px 50px #0005}
+.winner.rank-1:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.045) 48%,transparent 70%);transform:translateX(-100%);animation:shine 2.8s 1s ease-in-out infinite}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.rank{font-family:Georgia,serif;color:var(--gold);font-size:clamp(2rem,5vw,3.4rem);line-height:1}.rank small{display:block;font:700 .62rem Inter, sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d9c69c;margin-top:5px}
+.group{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:#d5dfed;background:#ffffff08}
+.medal{font-size:1.5rem;margin-right:8px}
+h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.35rem,3.3vw,2rem);line-height:1.25;margin:22px 0 10px;max-width:800px;position:relative;z-index:1}
+.case{color:#d3b978;font-size:.9rem;margin:0 0 23px;position:relative;z-index:1}.case span{color:#93a7bf;text-transform:uppercase;letter-spacing:.14em;font-size:.65rem;display:block;margin-bottom:5px}
+.members{border-top:1px solid var(--line);padding-top:17px;position:relative;z-index:1}.members-label{color:#91a6bf;font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;margin-bottom:12px}
+.names{display:flex;flex-wrap:wrap;gap:8px}.name{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.055);border-radius:8px;padding:8px 11px;color:#edf3fb;font-size:.84rem}
+.announcement{display:none}.announcement.show{display:block;animation:fadeUp .5s both}
+.empty{display:none;text-align:center;border:1px dashed var(--line);padding:55px 20px;border-radius:18px;color:var(--muted)}footer{text-align:center;color:#8093ad;font-size:.75rem;padding:25px 20px 38px;border-top:1px solid var(--line);line-height:1.8}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reveal{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes shine{0%,35%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
+@media(max-width:580px){header{padding-top:38px}.winner{border-radius:17px}.intro{align-items:flex-start;flex-direction:column}.group{font-size:.64rem}.tab{flex:1;min-width:135px;padding:13px 12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<header>
+  <div class="eyebrow">✦ Program Studi S1 Akuntansi · Universitas Pamulang ✦</div>
+  <h1>CSR PROJECT<br><span class="gold">Awarding Night</span></h1>
+  <p class="subtitle">Apresiasi untuk gagasan, kepedulian, dan kontribusi mahasiswa dalam membangun praktik bisnis yang bertanggung jawab dan berkelanjutan.</p>
+  <div class="rule"></div>
+  <p class="subtitle">Pengumuman Pemenang Proyek CSR<br><strong style="color:#f2c66d">Serang · 29 November 2026</strong></p>
+</header>
+<nav class="selector" aria-label="Pilih kelas">
+  <button class="tab active" id="btn001" onclick="showClass('001')">07AKSP001</button>
+  <button class="tab" id="btn002" onclick="showClass('002')">07AKSP002</button>
+</nav>
+<main>
+ <section id="class001" class="announcement show">
+  <div class="intro"><span><strong>07AKSP001</strong> · HASIL PENILAIAN PROYEK CSR</span><span>Pengumuman dimulai dari Juara 7 menuju Juara 1</span></div>
+  <div id="winners"></div>
+ </section>
+ <section id="class002" class="announcement">
+  <div class="empty" style="display:block"><div style="font-size:2rem;margin-bottom:12px">✦</div><strong style="color:#f2c66d">Pengumuman 07AKSP002</strong><p>Segera hadir. Nantikan pengumuman pemenang berikutnya.</p></div>
+ </section>
+</main>
+<footer>CSR · Good Business for a Better World<br>Program Studi S1 Akuntansi · Universitas Pamulang<br><span style="color:#d3b978">Berkarya, berdampak, dan menginspirasi.</span></footer>
+<script>
+const data=[
+{rank:7,group:6,title:"CSR, Digitalisasi dan Generasi Muda. CSR di Era Digital: Bagaimana Teknologi Menciptakan Dampak Sosial?",company:"PT Telkom Indonesia",members:["Fitria Ramadhani","Khoirunnisa","Rafly Pratama Ramadhani"],duration:7,medal:"✦"},
+{rank:6,group:3,title:"CSR, Etika Bisnis dan Hak Asasi Manusia. Bisnis Bertanggung Jawab: Sejauh Mana Perusahaan Menghormati Hak Masyarakat dan Pekerja?",company:"PT Dover Chemical",members:["Dwina Juan Prahita","Muhammad Fadliyllah","Riky Prawira","Sulastri"],duration:8,medal:"✦"},
+{rank:5,group:5,title:"CSR atau Greenwashing: Membongkar Klaim Hijau Perusahaan",company:"PT Alamtri Resources Indonesia",members:["Ahmad Sidiqil Wafi","Alifah Nabilah","Suci Dwi","Siti Martatiyah"],duration:9,medal:"✦"},
+{rank:4,group:2,title:"CSR Lingkungan: Solusi Nyata atau Sekadar Green Image?",company:"PT Chandra Asri Pacific Tbk",members:["Falih Rabbani","Fitriani","Nunik Niqoyatul J","Revalina Febiola"],duration:10,medal:"✦"},
+{rank:3,group:7,title:"Dari Charity Menuju Creating Shared Value (Business & Human Right Case Analysis)",company:"PT Nestle Indonesia",members:["Adinda Umu Salmah","Meta Sabila P","Putri Isdiyana"],duration:12,medal:"🥉"},
+{rank:2,group:1,title:"Pemberdayaan Masyarakat",company:"PT Chandra Asri Pacific Tbk",members:["Bella Safira","Gita Nabila Sabila","Herman Maulana","Nazwa Amelia"],duration:14,medal:"🥈"},
+{rank:1,group:4,title:"CSR dalam Sustainability Report: Transparansi atau Sekadar Pelaporan?",company:"Kopi Kenangan (PT Bumi Berkah Boga)",members:["TB Afendi","Shafa Ula Khalisha","Siti Rita","Tarsiah"],duration:18,medal:"🏆"}
+];
+const container=document.getElementById('winners');
+function render(){
+ container.innerHTML=data.map((w,i)=>'<article class="winner rank-'+w.rank+'" style="animation-delay:'+(i*.28)+'s;--duration:'+w.duration+'s"><div class="topline"><div class="rank">'+w.medal+' JUARA '+w.rank+'<small>CSR PROJECT AWARD</small></div><div class="group">KELOMPOK '+w.group+'</div></div><h2>'+w.title+'</h2><p class="case"><span>Studi Kasus Pada</span>'+w.company+'</p><div class="members"><div class="members-label">Anggota Kelompok</div><div class="names">'+w.members.map(n=>'<span class="name">'+n+'</span>').join('')+'</div></div></article>').join('');
+}
+function showClass(code){
+ document.getElementById('class001').classList.toggle('show',code==='001');
+ document.getElementById('class002').classList.toggle('show',code==='002');
+ document.getElementById('btn001').classList.toggle('active',code==='001');
+ document.getElementById('btn002').classList.toggle('active',code==='002');
+ if(code==='001'){container.innerHTML='';render();}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+render();
+</script>
+</body>
+</html>
