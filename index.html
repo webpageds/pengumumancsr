@@ -26,6 +26,39 @@ footer{text-align:center;color:#8398b2;font-size:.73rem;line-height:1.8;padding:
 #countOverlay .number{position:relative;z-index:2;font:700 clamp(16rem,58vw,42rem)/.8 Georgia,serif;color:#ffe2a0;text-shadow:0 0 25px #efc66f99,0 0 100px #efc66f77;animation:numberHit .8s cubic-bezier(.12,.8,.2,1) both}
 #countOverlay .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:flash .65s}
 @keyframes overlayIn{from{opacity:0}to{opacity:1}}@keyframes numberHit{0%{opacity:0;transform:scale(2.2);filter:blur(14px)}55%{opacity:1;transform:scale(.9);filter:blur(0)}75%{transform:scale(1.06)}100%{transform:scale(1)}}@keyframes ringPulse{0%{transform:scale(.45);opacity:.8}100%{transform:scale(1.5);opacity:0}}@keyframes flash{0%{opacity:0}35%{opacity:.13}100%{opacity:0}}
+
+/* Presentation mode: fit each announcement to the visible screen */
+body.presentation-mode{overflow:hidden;height:100vh;height:100dvh}
+body.presentation-mode header,body.presentation-mode .tabs,body.presentation-mode footer{display:none}
+body.presentation-mode main{max-width:none;width:100%;height:100vh;height:100dvh;margin:0;padding:0;overflow:hidden}
+body.presentation-mode .screen.active{height:100%;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:clamp(10px,2vh,24px)}
+body.presentation-mode #stage .stage{height:100%;width:100%;min-height:0;justify-content:center;gap:clamp(8px,1.5vh,18px);padding:0}
+body.presentation-mode .progressline{width:min(760px,76vw);margin:0 auto}
+body.presentation-mode #stepLabel{font-size:clamp(.65rem,1vw,.9rem)}
+body.presentation-mode .winner-card{width:min(96vw,1500px);max-height:calc(100dvh - 100px);overflow:auto;padding:clamp(16px,3vh,42px) clamp(18px,4vw,60px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.presentation-mode .medal{font-size:clamp(1.4rem,3.2vh,2.8rem)}
+body.presentation-mode .rankbig{font-size:clamp(3rem,9vh,7rem);margin:clamp(3px,1vh,12px) 0}
+body.presentation-mode .group-pill{font-size:clamp(1rem,2.4vh,1.8rem);padding:clamp(7px,1.4vh,14px) clamp(16px,2.4vw,32px)}
+body.presentation-mode .winner-card h2{font-size:clamp(1.45rem,4.3vh,3.7rem);line-height:1.12;max-width:1250px;margin:clamp(8px,2vh,22px) auto}
+body.presentation-mode .caselabel{font-size:clamp(.62rem,1.25vh,.85rem);margin-top:clamp(5px,1vh,12px)}
+body.presentation-mode .company{font-size:clamp(1rem,2.3vh,1.8rem)}
+body.presentation-mode .members{margin-top:clamp(8px,1.7vh,20px);padding-top:clamp(8px,1.4vh,16px)}
+body.presentation-mode .members h3{font-size:clamp(.7rem,1.4vh,1rem);margin:4px 0 10px}
+body.presentation-mode .names{gap:clamp(5px,1vw,12px)}
+body.presentation-mode .name{font-size:clamp(.9rem,2.1vh,1.5rem);padding:clamp(7px,1.2vh,13px) clamp(10px,1.5vw,20px)}
+body.presentation-mode .controls{position:fixed;bottom:8px;right:12px;margin:0;z-index:20;opacity:.18;transition:opacity .2s}
+body.presentation-mode .controls:hover{opacity:1}
+body.presentation-mode #countOverlay .number{font-size:min(70vh,65vw,48rem)}
+body.presentation-mode #final.screen.active{display:block;overflow:auto;align-items:initial}
+body.presentation-mode #final .leaderboard{width:min(1100px,94vw);margin:2vh auto}
+body.presentation-mode #final .controls{position:static;opacity:1;margin:14px auto}
+@media(max-height:650px){
+ body.presentation-mode .winner-card{max-height:calc(100dvh - 65px);padding:10px 20px}
+ body.presentation-mode .rankbig{font-size:clamp(2.3rem,7vh,4.5rem)}
+ body.presentation-mode .winner-card h2{font-size:clamp(1.2rem,3.8vh,2.4rem);margin:6px auto}
+ body.presentation-mode .members{margin-top:6px;padding-top:6px}
+ body.presentation-mode .name{font-size:clamp(.8rem,1.8vh,1.1rem);padding:5px 9px}
+}
 </style></head>
 <body><audio id="awardingAudio" src="https://raw.githubusercontent.com/webpageds/pengumumancsr/main/soundawarding.mp3" preload="auto" loop></audio>
 <audio id="countdownAudio" src="https://raw.githubusercontent.com/webpageds/pengumumancsr/main/hitungmundur.mp3" preload="auto"></audio>
@@ -59,8 +92,10 @@ const winners002=[
 ];
 let winners=winners001;
 let activeClass="001";
-let current=-1,timers=[],runToken=0;
+let current=-1,timers=[],runToken=0,wakeLock=null;
 const $=id=>document.getElementById(id);
+async function keepScreenAwake(){try{if('wakeLock' in navigator && document.visibilityState==='visible'){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;});}}catch(e){console.info('Screen Wake Lock unavailable:',e);}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.body.classList.contains('presentation-mode'))keepScreenAwake();});
 function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id;}
 function clearTimers(){timers.forEach(clearTimeout);timers=[];}
 function startAwardingBed(){const a=$('awardingAudio');a.volume=0.16;a.loop=true;const p=a.play();if(p&&p.catch)p.catch(()=>{});}
@@ -68,12 +103,12 @@ function setAwardingVolume(v){const a=$('awardingAudio');a.volume=Math.max(0,Mat
 function playCountdownSound(){const a=$('countdownAudio');const bg=$('awardingAudio');setAwardingVolume(0.10);a.pause();a.currentTime=0;a.volume=1;const p=a.play();if(p&&p.catch)p.catch(()=>{});}
 function stopCountdownSound(){const a=$('countdownAudio');a.pause();a.currentTime=0;}
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
-function chooseClass(code){$('tab001').classList.toggle('active',code==='001');$('tab001').classList.toggle('secondary',code!=='001');$('tab002').classList.toggle('active',code==='002');$('tab002').classList.toggle('secondary',code!=='002');clearTimers();runToken++;$('countOverlay').classList.remove('show');stopCountdownSound();startAwardingBed();activeClass=code;winners=code==='002'?winners002:winners001;$('welcomeTitle').innerHTML='Siapakah yang menjadi<br><em style="color:var(--gold)">juara Proyek CSR?</em>';$('welcomeClass').textContent='MULAI PENGUMUMAN 07AKSP00'+(code==='001'?'1':'2');$('welcomeDesc').textContent='Satu per satu pemenang akan diumumkan, dimulai dari Juara 7 hingga Juara 1. Setelah seluruh pemenang terungkap, klasemen lengkap akan ditampilkan.';showScreen('welcome');}
-function startShow(){clearTimers();runToken++;current=-1;showScreen('stage');$('winnerArea').style.display='none';$('countArea').style.display='none';$('progress').style.width='0%';announceWithCountdown(runToken);}
+function chooseClass(code){document.body.classList.add('presentation-mode');keepScreenAwake();$('tab001').classList.toggle('active',code==='001');$('tab001').classList.toggle('secondary',code!=='001');$('tab002').classList.toggle('active',code==='002');$('tab002').classList.toggle('secondary',code!=='002');clearTimers();runToken++;$('countOverlay').classList.remove('show');stopCountdownSound();startAwardingBed();activeClass=code;winners=code==='002'?winners002:winners001;$('welcomeTitle').innerHTML='Siapakah yang menjadi<br><em style="color:var(--gold)">juara Proyek CSR?</em>';$('welcomeClass').textContent='MULAI PENGUMUMAN 07AKSP00'+(code==='001'?'1':'2');$('welcomeDesc').textContent='Satu per satu pemenang akan diumumkan, dimulai dari Juara 7 hingga Juara 1. Setelah seluruh pemenang terungkap, klasemen lengkap akan ditampilkan.';showScreen('welcome');}
+function startShow(){document.body.classList.add('presentation-mode');keepScreenAwake();clearTimers();runToken++;current=-1;showScreen('stage');$('winnerArea').style.display='none';$('countArea').style.display='none';$('progress').style.width='0%';announceWithCountdown(runToken);}
 function announceWithCountdown(token){if(token!==runToken)return;if(current>=winners.length-1){showLeaderboard();return;}playCountdownSound();let n=3;$('countOverlay').classList.add('show');$('overlayNumber').textContent=n;function tick(){if(token!==runToken)return;n--;if(n>0){$('overlayNumber').textContent=n;$('overlayNumber').style.animation='none';void $('overlayNumber').offsetWidth;$('overlayNumber').style.animation='numberHit .8s cubic-bezier(.12,.8,.2,1) both';later(tick,850);}else{ $('overlayNumber').textContent='1';$('overlayNumber').style.animation='none';void $('overlayNumber').offsetWidth;$('overlayNumber').style.animation='numberHit .8s cubic-bezier(.12,.8,.2,1) both';later(()=>{if(token!==runToken)return;$('countOverlay').classList.remove('show');revealNext(token);},850);}}later(tick,850);}
 function revealNext(token){if(token!==runToken)return;stopCountdownSound();setAwardingVolume(0.92);current++;if(current>=winners.length){showLeaderboard();return;}const w=winners[current];$('stepLabel').textContent='PENGUMUMAN PEMENANG · '+(current+1)+' / 7';$('progress').style.width=((current+1)/7*100)+'%';$('winnerArea').style.display='block';$('winnerArea').innerHTML='<article class="winner-card '+(w.rank===1?'first':'')+'"><div class="medal">'+w.medal+'</div><div class="rankbig">JUARA '+w.rank+'</div><div class="group-pill">KELOMPOK '+w.group+'</div><h2>'+w.title+'</h2><div class="caselabel">STUDI KASUS PADA</div><div class="company">'+w.company+'</div><div class="members"><h3>ANGGOTA KELOMPOK</h3><div class="names">'+w.members.map(m=>'<span class="name">'+m+'</span>').join('')+'</div></div></article>';later(()=>announceWithCountdown(token),w.seconds*1000);}
 function skipCurrent(){if(!$('stage').classList.contains('active'))return;clearTimers();$('countOverlay').classList.remove('show');announceWithCountdown(runToken);}
 function showLeaderboard(){clearTimers();$('countOverlay').classList.remove('show');stopCountdownSound();setAwardingVolume(0.92);showScreen('final');$('board').innerHTML='<div class="board-head"><div class="trophy">🏆</div><h2>KLASEMEN AKHIR</h2><p>HASIL LOMBA PROYEK CSR · KELAS 07AKSP00'+(activeClass==='001'?'1':'2')+'</p></div>'+[...winners].reverse().map((w,i)=>'<div class="board-row '+(w.rank===1?'top':'')+'" style="animation-delay:'+(i*.16)+'s"><div class="board-rank">'+(w.rank===1?'🏆':'JUARA '+w.rank)+'</div><div><div class="board-title">'+w.title+'</div><div class="board-meta">Kelompok '+w.group+' · '+w.company+'</div><div class="board-members">'+w.members.join(' · ')+'</div></div></div>').join('');}
 function restartShow(){startShow();}
-function backHome(){clearTimers();runToken++;$('countOverlay').classList.remove('show');stopCountdownSound();setAwardingVolume(0.16);showScreen('welcome');}
+function backHome(){clearTimers();runToken++;$('countOverlay').classList.remove('show');stopCountdownSound();setAwardingVolume(0.16);document.body.classList.remove('presentation-mode');if(wakeLock){wakeLock.release();wakeLock=null;}showScreen('welcome');}
 </script></body></html>
